@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #1c1c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4f4f4;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.game-shell {
+  width: min(100%, 560px);
+  background: #ffffff;
+  border: 1px solid #d7d7d7;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.subtitle,
+.help {
+  margin: 0;
+  color: #555555;
+  line-height: 1.4;
+}
+
+.status {
+  display: flex;
+  gap: 12px;
+}
+
+.stat {
+  min-width: 86px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7f7f7;
+  border: 1px solid #e5e5e5;
+}
+
+.label,
+.value {
+  display: block;
+}
+
+.label {
+  font-size: 0.75rem;
+  color: #666666;
+  margin-bottom: 4px;
+}
+
+.value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.board-wrap {
+  margin: 20px 0 16px;
+}
+
+.board {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #101010;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2f2f2f;
+  outline: none;
+}
+
+.cell {
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: #161616;
+}
+
+.cell.snake {
+  background: #51b36a;
+}
+
+.cell.food {
+  background: #e15554;
+}
+
+.actions,
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.actions {
+  margin-bottom: 16px;
+}
+
+button {
+  appearance: none;
+  border: 1px solid #c9c9c9;
+  background: #f8f8f8;
+  color: #1c1c1c;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #efefef;
+}
+
+.controls {
+  flex-direction: column;
+  align-items: center;
+}
+
+.controls-row {
+  display: flex;
+  gap: 12px;
+}
+
+.control-button {
+  min-width: 52px;
+  min-height: 52px;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 12px;
+  }
+
+  .game-shell {
+    padding: 16px;
+  }
+
+  .game-header {
+    flex-direction: column;
+  }
+
+  .status {
+    width: 100%;
+  }
+
+  .stat {
+    flex: 1;
+  }
+}
