@@ -87,24 +87,260 @@ h1 {
   display: grid;
   width: 100%;
   aspect-ratio: 1;
-  background: #101010;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(117, 155, 78, 0.28), transparent 28%),
+    radial-gradient(circle at 78% 72%, rgba(91, 129, 60, 0.22), transparent 24%),
+    linear-gradient(180deg, #203018 0%, #162111 100%);
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #2f2f2f;
+  border: 1px solid #314327;
   outline: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 22px 40px rgba(255, 255, 255, 0.05),
+    inset 0 -28px 40px rgba(0, 0, 0, 0.26);
 }
 
 .cell {
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  background: #161616;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(94, 130, 58, 0.12), transparent 62%),
+    linear-gradient(180deg, rgba(16, 22, 13, 0.28), rgba(28, 39, 21, 0.1));
 }
 
 .cell.snake {
-  background: #51b36a;
+  border-color: rgba(44, 57, 20, 0.44);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(235, 255, 183, 0.36), transparent 26%),
+    radial-gradient(circle at 70% 72%, rgba(32, 48, 17, 0.52), transparent 48%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(24, 44, 16, 0.34) 0 10%, rgba(101, 143, 56, 0.12) 10% 18%),
+    linear-gradient(135deg, #9abd52 0%, #6f9a3c 42%, #466427 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -2px 4px rgba(33, 43, 18, 0.45);
+}
+
+.cell.snake::before,
+.cell.snake::after,
+.cell.food::before,
+.cell.food::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.cell.snake-head {
+  border-radius: 38% 44% 42% 40%;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(255, 246, 198, 0.52), transparent 18%),
+    radial-gradient(circle at 38% 24%, rgba(243, 255, 208, 0.44), transparent 24%),
+    radial-gradient(circle at 50% 84%, rgba(41, 53, 19, 0.48), transparent 40%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(18, 32, 12, 0.24) 0 9%, rgba(166, 204, 91, 0.1) 9% 17%),
+    linear-gradient(135deg, #badb62 0%, #88b045 45%, #4c6f2b 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -3px 5px rgba(33, 43, 18, 0.4),
+    0 2px 6px rgba(10, 18, 8, 0.18);
+}
+
+.cell.snake-head::before {
+  top: 24%;
+  left: 24%;
+  width: 16%;
+  height: 18%;
+  border-radius: 48% 48% 44% 44%;
+  background:
+    radial-gradient(circle at 35% 38%, rgba(255, 255, 255, 0.65), transparent 18%),
+    linear-gradient(180deg, #1d2410 0%, #111508 100%);
+  box-shadow:
+    18px 0 0 #13170c,
+    18px 0 0 0 rgba(255, 255, 255, 0);
+}
+
+.cell.snake-head::after {
+  inset: 14% 24% 14%;
+  border-radius: 45%;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.3), transparent 20%),
+    radial-gradient(circle at 40% 68%, rgba(48, 57, 25, 0.56), transparent 6%),
+    radial-gradient(circle at 60% 68%, rgba(48, 57, 25, 0.56), transparent 6%),
+    linear-gradient(180deg, transparent 0 70%, rgba(44, 20, 16, 0.4) 70% 73%, #ad4c57 73% 85%, transparent 85% 100%);
+}
+
+.cell.snake-head.dir-up {
+  transform: rotate(0deg);
+}
+
+.cell.snake-head.dir-right {
+  transform: rotate(90deg);
+}
+
+.cell.snake-head.dir-down {
+  transform: rotate(180deg);
+}
+
+.cell.snake-head.dir-left {
+  transform: rotate(270deg);
+}
+
+.cell.snake-body {
+  border-radius: 34%;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -2px 4px rgba(29, 39, 16, 0.32);
+}
+
+.cell.snake-body::before {
+  left: 12%;
+  right: 12%;
+  top: 52%;
+  bottom: 10%;
+  border-radius: 48%;
+  background:
+    linear-gradient(180deg, rgba(201, 206, 120, 0.18), rgba(156, 170, 88, 0.42)),
+    radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.14), transparent 18%);
+  opacity: 0.9;
+}
+
+.cell.snake-body::after {
+  left: 16%;
+  right: 16%;
+  top: 16%;
+  height: 18%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(246, 255, 223, 0.28), rgba(246, 255, 223, 0));
+}
+
+.cell.snake-body-even::before {
+  opacity: 0.84;
+}
+
+.cell.snake-body-odd::before {
+  opacity: 0.98;
+}
+
+.cell.snake-body-straight {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(245, 255, 203, 0.28), transparent 22%),
+    radial-gradient(circle at 70% 76%, rgba(31, 44, 15, 0.4), transparent 42%),
+    repeating-linear-gradient(135deg, rgba(26, 45, 15, 0.28) 0 2px, rgba(151, 190, 84, 0.08) 2px 4px),
+    linear-gradient(135deg, #94bf52 0%, #6d973c 48%, #456025 100%);
+}
+
+.cell.snake-body-turn {
+  border-radius: 42% 34% 42% 34%;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(244, 255, 205, 0.28), transparent 22%),
+    radial-gradient(circle at 74% 78%, rgba(31, 44, 15, 0.42), transparent 46%),
+    repeating-radial-gradient(circle at 58% 58%, rgba(28, 46, 16, 0.28) 0 10%, rgba(146, 185, 81, 0.08) 10% 18%),
+    linear-gradient(135deg, #8db54f 0%, #668d38 48%, #425b23 100%);
+}
+
+.cell.snake-body.axis-horizontal::before {
+  left: 10%;
+  right: 10%;
+  top: 54%;
+  bottom: 12%;
+}
+
+.cell.snake-body.axis-vertical::before {
+  left: 18%;
+  right: 18%;
+  top: 48%;
+  bottom: 8%;
+}
+
+.cell.snake-body.turn-up-right {
+  border-radius: 42% 30% 42% 30%;
+}
+
+.cell.snake-body.turn-up-left {
+  border-radius: 30% 42% 30% 42%;
+}
+
+.cell.snake-body.turn-down-right {
+  border-radius: 30% 42% 42% 30%;
+}
+
+.cell.snake-body.turn-down-left {
+  border-radius: 42% 30% 30% 42%;
+}
+
+.cell.snake-tail {
+  border-radius: 44% 44% 34% 34%;
+  background:
+    radial-gradient(circle at 50% 14%, rgba(233, 255, 190, 0.24), transparent 18%),
+    radial-gradient(circle at 50% 82%, rgba(31, 44, 15, 0.42), transparent 34%),
+    linear-gradient(180deg, #89b04b 0%, #608535 52%, #3d5520 100%);
+}
+
+.cell.snake-tail::after {
+  left: 36%;
+  right: 36%;
+  top: 58%;
+  bottom: -4%;
+  border-radius: 48% 48% 60% 60%;
+  background: linear-gradient(180deg, rgba(44, 61, 21, 0.2), rgba(32, 42, 16, 0.5));
+}
+
+.cell.snake-tail::before {
+  left: 22%;
+  right: 22%;
+  top: 18%;
+  height: 22%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(243, 255, 211, 0.22), rgba(243, 255, 211, 0));
+}
+
+.cell.snake-tail.dir-up {
+  transform: rotate(180deg);
+}
+
+.cell.snake-tail.dir-right {
+  transform: rotate(270deg);
+}
+
+.cell.snake-tail.dir-down {
+  transform: rotate(0deg);
+}
+
+.cell.snake-tail.dir-left {
+  transform: rotate(90deg);
 }
 
 .cell.food {
-  background: #e15554;
+  border-color: rgba(88, 22, 17, 0.5);
+  border-radius: 46% 46% 42% 42%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 228, 206, 0.82), transparent 18%),
+    radial-gradient(circle at 50% 12%, rgba(137, 18, 13, 0.22), transparent 14%),
+    radial-gradient(circle at 68% 78%, rgba(115, 18, 19, 0.48), transparent 42%),
+    radial-gradient(circle at 50% 56%, #f2695e 0%, #c83c35 58%, #7a1d18 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 244, 239, 0.22),
+    inset 0 -3px 5px rgba(101, 19, 13, 0.34),
+    0 2px 5px rgba(57, 10, 8, 0.2);
+}
+
+.cell.food::before {
+  top: 7%;
+  left: 45%;
+  width: 9%;
+  height: 24%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7e5a34, #3e2311);
+}
+
+.cell.food::after {
+  top: 7%;
+  left: 52%;
+  width: 24%;
+  height: 15%;
+  border-radius: 80% 20% 70% 30%;
+  background: linear-gradient(135deg, #79bf58, #2c6f2a);
+  transform: rotate(-24deg);
 }
 
 .actions,

@@ -98,8 +98,19 @@ function setupBoard() {
 
 function render(nextState) {
   const cells = board.children;
-  const snakeSet = new Set(nextState.snake.map((segment) => `${segment.x},${segment.y}`));
   const foodKey = nextState.food ? `${nextState.food.x},${nextState.food.y}` : null;
+  const segmentMeta = new Map();
+
+  nextState.snake.forEach((segment, index) => {
+    const key = `${segment.x},${segment.y}`;
+    const previous = nextState.snake[index - 1] ?? null;
+    const next = nextState.snake[index + 1] ?? null;
+    segmentMeta.set(key, {
+      index,
+      previous,
+      next
+    });
+  });
 
   for (let y = 0; y < nextState.gridSize; y += 1) {
     for (let x = 0; x < nextState.gridSize; x += 1) {
@@ -108,8 +119,17 @@ function render(nextState) {
       const cell = cells[index];
       cell.className = "cell";
 
-      if (snakeSet.has(key)) {
+      if (segmentMeta.has(key)) {
+        const meta = segmentMeta.get(key);
         cell.classList.add("snake");
+
+        if (meta.index === 0) {
+          cell.classList.add("snake-head", `dir-${nextState.direction}`);
+        } else if (meta.index === nextState.snake.length - 1) {
+          cell.classList.add("snake-tail", `dir-${getTailDirection(meta.previous, { x, y })}`);
+        } else {
+          cell.classList.add(...getBodyClasses(meta.index, meta.previous, { x, y }, meta.next));
+        }
       } else if (foodKey === key) {
         cell.classList.add("food");
       }
@@ -119,6 +139,71 @@ function render(nextState) {
   scoreValue.textContent = String(nextState.score);
   stateValue.textContent = getStatusLabel(nextState.status);
   pauseButton.textContent = nextState.status === "paused" ? "Resume" : "Pause";
+}
+
+function getBodyClasses(index, previous, current, next) {
+  const classes = ["snake-body", index % 2 === 0 ? "snake-body-even" : "snake-body-odd"];
+
+  if (!previous || !next) {
+    classes.push("snake-body-straight", "axis-horizontal");
+    return classes;
+  }
+
+  const previousDirection = getDeltaDirection(previous.x - current.x, previous.y - current.y);
+  const nextDirection = getDeltaDirection(current.x - next.x, current.y - next.y);
+
+  if (previousDirection === nextDirection) {
+    classes.push(
+      "snake-body-straight",
+      previousDirection === "left" || previousDirection === "right" ? "axis-horizontal" : "axis-vertical"
+    );
+    return classes;
+  }
+
+  classes.push("snake-body-turn", getTurnClass(previousDirection, nextDirection));
+  return classes;
+}
+
+function getTailDirection(previous, current) {
+  if (!previous) {
+    return "up";
+  }
+
+  return getDeltaDirection(current.x - previous.x, current.y - previous.y);
+}
+
+function getTurnClass(previousDirection, nextDirection) {
+  const directions = new Set([previousDirection, nextDirection]);
+
+  if (directions.has("up") && directions.has("right")) {
+    return "turn-up-right";
+  }
+
+  if (directions.has("up") && directions.has("left")) {
+    return "turn-up-left";
+  }
+
+  if (directions.has("down") && directions.has("right")) {
+    return "turn-down-right";
+  }
+
+  return "turn-down-left";
+}
+
+function getDeltaDirection(deltaX, deltaY) {
+  if (deltaX > 0) {
+    return "right";
+  }
+
+  if (deltaX < 0) {
+    return "left";
+  }
+
+  if (deltaY > 0) {
+    return "down";
+  }
+
+  return "up";
 }
 
 function getDirectionFromKey(key) {
