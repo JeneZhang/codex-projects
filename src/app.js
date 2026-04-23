@@ -99,6 +99,7 @@ function setupBoard() {
 function render(nextState) {
   const cells = board.children;
   const foodKey = nextState.food ? `${nextState.food.x},${nextState.food.y}` : null;
+  const foodType = nextState.food?.type ?? "normal";
   const segmentMeta = new Map();
 
   nextState.snake.forEach((segment, index) => {
@@ -132,6 +133,7 @@ function render(nextState) {
         }
       } else if (foodKey === key) {
         cell.classList.add("food");
+        cell.classList.add(`food-${foodType}`);
       }
     }
   }

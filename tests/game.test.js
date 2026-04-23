@@ -4,8 +4,10 @@ import assert from "node:assert/strict";
 import {
   advanceGame,
   createInitialState,
+  getFoodScore,
   getRandomFreeCell,
   queueDirection,
+  spawnFood,
   startGame
 } from "../src/game.js";
 
@@ -22,7 +24,7 @@ test("snake grows and score increases when eating food", () => {
   let state = createInitialState(8);
   state = {
     ...state,
-    food: { x: 5, y: 4 }
+    food: { x: 5, y: 4, type: "normal" }
   };
   state = startGame(state);
   state = advanceGame(state, () => 0);
@@ -79,6 +81,33 @@ test("food placement avoids occupied cells", () => {
   assert.deepEqual(food, { x: 1, y: 1 });
 });
 
+test("bonus food awards extra score", () => {
+  let state = createInitialState(8);
+  state = {
+    ...state,
+    food: { x: 5, y: 4, type: "bonus" }
+  };
+  state = startGame(state);
+  state = advanceGame(state, () => 0.9);
+
+  assert.equal(state.score, 3);
+  assert.equal(state.snake.length, 4);
+});
+
+test("spawned food can be marked as bonus", () => {
+  const food = spawnFood(
+    4,
+    [{ x: 0, y: 0 }],
+    (() => {
+      const values = [0, 0.1];
+      return () => values.shift() ?? 0;
+    })()
+  );
+
+  assert.equal(food.type, "bonus");
+  assert.equal(getFoodScore(food), 3);
+});
+
 test("moving into the previous tail position is allowed when not growing", () => {
   let state = createInitialState(4);
   state = {
@@ -91,7 +120,7 @@ test("moving into the previous tail position is allowed when not growing", () =>
     ],
     direction: "left",
     pendingDirection: "left",
-    food: { x: 0, y: 0 }
+    food: { x: 0, y: 0, type: "normal" }
   };
   state = startGame(state);
   state = advanceGame(state, () => 0);

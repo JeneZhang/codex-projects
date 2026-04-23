@@ -1,6 +1,16 @@
 export const GRID_SIZE = 16;
 export const INITIAL_DIRECTION = "right";
 export const TICK_MS = 140;
+export const FOOD_TYPES = {
+  normal: {
+    type: "normal",
+    score: 1
+  },
+  bonus: {
+    type: "bonus",
+    score: 3
+  }
+};
 
 const DIRECTION_VECTORS = {
   up: { x: 0, y: -1 },
@@ -29,7 +39,7 @@ export function createInitialState(gridSize = GRID_SIZE) {
     snake,
     direction: INITIAL_DIRECTION,
     pendingDirection: INITIAL_DIRECTION,
-    food: getRandomFreeCell(gridSize, snake, createSeededRandom(1)),
+    food: spawnFood(gridSize, snake, createSeededRandom(1)),
     score: 0,
     status: "ready"
   };
@@ -76,7 +86,7 @@ export function advanceGame(state, random = Math.random) {
     y: state.snake[0].y + vector.y
   };
 
-  const ateFood = sameCell(nextHead, state.food);
+  const ateFood = state.food ? sameCell(nextHead, state.food) : false;
   const collisionBody = ateFood ? state.snake : state.snake.slice(0, -1);
 
   if (isOutOfBounds(nextHead, state.gridSize) || hitsSnake(nextHead, collisionBody)) {
@@ -93,7 +103,8 @@ export function advanceGame(state, random = Math.random) {
     nextSnake.pop();
   }
 
-  const nextFood = ateFood ? getRandomFreeCell(state.gridSize, nextSnake, random) : state.food;
+  const nextFood = ateFood ? spawnFood(state.gridSize, nextSnake, random) : state.food;
+  const scoreDelta = ateFood ? getFoodScore(state.food) : 0;
 
   return {
     ...state,
@@ -101,7 +112,7 @@ export function advanceGame(state, random = Math.random) {
     direction,
     pendingDirection: direction,
     food: nextFood,
-    score: ateFood ? state.score + 1 : state.score
+    score: state.score + scoreDelta
   };
 }
 
@@ -156,6 +167,27 @@ export function getRandomFreeCell(gridSize, snake, random = Math.random) {
 
   const index = Math.floor(random() * freeCells.length);
   return freeCells[index];
+}
+
+export function spawnFood(gridSize, snake, random = Math.random) {
+  const cell = getRandomFreeCell(gridSize, snake, random);
+
+  if (!cell) {
+    return null;
+  }
+
+  return {
+    ...cell,
+    type: random() < 0.2 ? FOOD_TYPES.bonus.type : FOOD_TYPES.normal.type
+  };
+}
+
+export function getFoodScore(food) {
+  if (!food) {
+    return 0;
+  }
+
+  return FOOD_TYPES[food.type]?.score ?? FOOD_TYPES.normal.score;
 }
 
 function hitsSnake(cell, snake) {
