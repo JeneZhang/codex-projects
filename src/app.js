@@ -152,6 +152,8 @@ function getStatusLabel(status) {
       return "Paused";
     case "game-over":
       return "Game Over";
+    case "won":
+      return "You Win";
     default:
       return "Ready";
   }

@@ -99,3 +99,47 @@ test("moving into the previous tail position is allowed when not growing", () =>
   assert.equal(state.status, "running");
   assert.deepEqual(state.snake[0], { x: 1, y: 1 });
 });
+
+test("eating the last free cell wins the game", () => {
+  let state = createInitialState(2);
+  state = {
+    ...state,
+    snake: [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 }
+    ],
+    direction: "down",
+    pendingDirection: "down",
+    food: { x: 0, y: 1 },
+    score: 3
+  };
+  state = startGame(state);
+  state = advanceGame(state, () => 0);
+
+  assert.equal(state.status, "won");
+  assert.equal(state.score, 4);
+  assert.equal(state.food, null);
+  assert.equal(state.snake.length, 4);
+});
+
+test("won games no longer advance on later ticks", () => {
+  const state = {
+    ...createInitialState(2),
+    snake: [
+      { x: 0, y: 1 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 }
+    ],
+    direction: "left",
+    pendingDirection: "left",
+    food: null,
+    score: 4,
+    status: "won"
+  };
+
+  const nextState = advanceGame(state, () => 0);
+
+  assert.deepEqual(nextState, state);
+});

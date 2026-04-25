@@ -94,6 +94,7 @@ export function advanceGame(state, random = Math.random) {
   }
 
   const nextFood = ateFood ? getRandomFreeCell(state.gridSize, nextSnake, random) : state.food;
+  const clearedBoard = ateFood && nextFood === null;
 
   return {
     ...state,
@@ -101,7 +102,8 @@ export function advanceGame(state, random = Math.random) {
     direction,
     pendingDirection: direction,
     food: nextFood,
-    score: ateFood ? state.score + 1 : state.score
+    score: ateFood ? state.score + 1 : state.score,
+    status: clearedBoard ? "won" : state.status
   };
 }
 
